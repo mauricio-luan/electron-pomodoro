@@ -2,25 +2,17 @@ import { contextBridge, ipcRenderer } from 'electron'
 import { electronAPI } from '@electron-toolkit/preload'
 
 const api = {
-  getInitialTimer: () => {
-    return ipcRenderer.invoke('get-initial-timer')
-  },
+  getInitialTimer: async () => await ipcRenderer.invoke('get-initial-timer'),
+
+  freezeCount: () => ipcRenderer.send('freeze-count'),
 
   startCount: () => ipcRenderer.send('start-count'),
 
-  getTimer: (callback) => {
-    return ipcRenderer.on('timer', (_, timer) => {
-      callback(timer)
-    })
-  },
+  restartPomodoro: () => ipcRenderer.send('restart'),
 
-  finishCount: (callback) => {
-    return ipcRenderer.on('finish-count', (_, data) => {
-      callback(data)
-    })
-  },
+  getTimer: (cb) => ipcRenderer.on('timer', (_, timer) => cb(timer)),
 
-  freezeCount: () => ipcRenderer.send('freeze-count')
+  finishCount: (cb) => ipcRenderer.on('finish-count', () => cb())
 }
 
 if (process.contextIsolated) {

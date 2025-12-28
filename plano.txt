@@ -1,0 +1,2 @@
+- ao clicar em começar o pomodoro inicia do zero sempre
+- ao clicar em começar o botao começar fica desativado até que a contagem finalize
